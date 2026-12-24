@@ -1,0 +1,89 @@
+.card {
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(16, 44, 31, 0.12) !important;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #f8f6f0;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.06);
+}
+
+.content {
+  padding: 18px 16px 20px;
+}
+
+.category {
+  color: #a8873d;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase;
+  margin-bottom: 8px !important;
+}
+
+.name {
+  color: #173d2b;
+  font-family: Georgia, serif !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  margin-bottom: 10px !important;
+}
+
+.price {
+  color: #173d2b;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+.description {
+  color: #68746b;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+  margin-top: 8px !important;
+}
+
+.productLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .content {
+    padding: 13px 11px 16px;
+  }
+
+  .name {
+    font-size: 15px !important;
+  }
+
+  .category {
+    font-size: 9px !important;
+  }
+
+  .price {
+    font-size: 13px !important;
+  }
+}

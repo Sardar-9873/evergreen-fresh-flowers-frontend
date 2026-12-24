@@ -1,0 +1,46 @@
+:root {
+  --color-primary: #173D2B;
+  --color-primary-dark: #102C1F;
+  --color-gold: #C5A253;
+  --color-gold-light: #DCC58F;
+  --color-background: #F8F6F0;
+  --color-white: #FFFFFF;
+  --color-text: #1D2B22;
+  --color-muted: #68746B;
+  --color-border: #E8E2D5;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-primary-dark);
+}

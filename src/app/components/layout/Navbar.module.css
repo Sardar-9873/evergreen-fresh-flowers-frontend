@@ -1,0 +1,181 @@
+.announcement {
+  min-height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #102c1f;
+  color: #dcc58f;
+  text-align: center;
+  letter-spacing: 1.5px;
+  padding: 5px 12px;
+}
+
+.appBar {
+  background: #173d2b !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(197, 162, 83, 0.3);
+}
+
+.drawer .brandName {
+  color: #173d2b !important;
+}
+
+.drawer .brandSubtitle {
+  color: #a8873d !important;
+}
+
+.toolbar {
+  min-height: 88px;
+  display: flex;
+  justify-content: space-between;
+}
+
+
+.brand {
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandLogo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-family: Georgia, serif !important;
+  font-size: 30px !important;
+  line-height: 1.1 !important;
+  letter-spacing: -1px !important;
+  color: #fff;
+}
+
+.brandName span {
+  color: #c5a253;
+}
+
+.brandSubtitle {
+  font-size: 8px !important;
+  letter-spacing: 2.5px !important;
+  color: #dcc58f;
+  margin-top: 5px !important;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navLink {
+  color: #f8f6f0;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.25s ease;
+}
+
+.navLink:hover {
+  color: #dcc58f;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cartButton {
+  color: #fff !important;
+}
+
+.cartButton:hover {
+  color: #dcc58f !important;
+}
+
+.shopButton {
+  min-width: 120px !important;
+  font-size: 13px !important;
+  letter-spacing: 0.3px !important;
+}
+
+.menuButton {
+  display: none !important;
+  color: #fff !important;
+}
+
+.drawer {
+  width: 290px;
+  padding: 24px;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.drawerBrand {
+  font-family: Georgia, serif !important;
+  font-size: 25px !important;
+  color: #173d2b;
+}
+
+@media (max-width: 900px) {
+  .desktopNav {
+    gap: 18px;
+  }
+
+  .navLink {
+    font-size: 13px;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .toolbar {
+    min-height: 72px;
+  }
+
+  .brandLogo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brandName {
+    font-size: 25px !important;
+  }
+
+  .brandSubtitle {
+    font-size: 7px !important;
+    letter-spacing: 2px !important;
+  }
+
+  .desktopNav,
+  .shopButton {
+    display: none !important;
+  }
+
+  .actions {
+    gap: 5px;
+  }
+
+  .menuButton {
+    display: inline-flex !important;
+  }
+}
+
+
+@media (max-width: 360px) {
+  .brandName {
+    font-size: 23px !important;
+  }
+
+  .brandSubtitle {
+    font-size: 8px !important;
+  }
+}

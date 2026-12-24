@@ -1,0 +1,115 @@
+.hero {
+  min-height: 620px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #102c1f;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(16, 44, 31, 1) 0%,
+      rgba(16, 44, 31, 0.97) 34%,
+      rgba(16, 44, 31, 0.78) 55%,
+      rgba(16, 44, 31, 0.15) 100%
+    ),
+    url('https://images.squarespace-cdn.com/content/v1/5c53abac797f746ec9a6834e/1582245565895-RW9YPBXRE9EX11O42MLO/A15K3988maria.jpg?format=1000w');
+
+  background-size: cover;
+  background-position: center;
+}
+
+.content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+  padding: 90px 0;
+}
+
+.eyebrow {
+  color: #dcc58f;
+  margin-bottom: 28px;
+}
+
+.eyebrow :global(.MuiTypography-root) {
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.heading {
+  color: #fff !important;
+  font-size: clamp(42px, 5.5vw, 68px) !important;
+  line-height: 1.12 !important;
+  margin-bottom: 24px !important;
+}
+
+.heading span {
+  color: #dcc58f;
+  font-style: italic;
+}
+
+.description {
+  max-width: 480px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px !important;
+  line-height: 1.9 !important;
+  margin-bottom: 32px !important;
+}
+
+.actions {
+  gap: 16px;
+}
+
+.cta {
+  min-height: 52px;
+  padding: 12px 26px !important;
+}
+
+.note {
+  color: #dcc58f;
+  font-family: Georgia, serif !important;
+  font-style: italic;
+  font-size: 14px !important;
+  margin-top: 28px !important;
+}
+
+.decorativeCircle {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -180px;
+  bottom: -250px;
+  border: 1px solid rgba(197, 162, 83, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 570px;
+    background-position: 62% center;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(16, 44, 31, 0.96) 0%,
+        rgba(16, 44, 31, 0.88) 60%,
+        rgba(16, 44, 31, 0.55) 100%
+      ),
+      url('https://images.squarespace-cdn.com/content/v1/5c53abac797f746ec9a6834e/1582245565895-RW9YPBXRE9EX11O42MLO/A15K3988maria.jpg?format=1000w');
+  }
+
+  .content {
+    padding: 75px 0;
+  }
+
+  .heading {
+    font-size: clamp(40px, 10vw, 54px) !important;
+  }
+
+  .description {
+    font-size: 14px !important;
+  }
+}

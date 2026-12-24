@@ -1,0 +1,125 @@
+.footer {
+  background-color: #102c1f;
+  color: #ffffff;
+  padding: 75px 0 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.brandName {
+  color: #ffffff;
+  font-family: Georgia, serif !important;
+  font-size: 25px !important;
+  font-weight: 600 !important;
+}
+
+.brandName span {
+  color: #c5a253;
+}
+
+.description {
+  color: #c5cec7;
+  font-size: 13px !important;
+  line-height: 1.9 !important;
+  max-width: 290px;
+}
+
+.heading {
+  color: #dcc58f;
+  font-family: Georgia, serif !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  margin-bottom: 22px !important;
+}
+
+.link {
+  display: block;
+  width: fit-content;
+  color: #c5cec7;
+  font-size: 13px;
+  text-decoration: none;
+  margin-bottom: 14px;
+  transition: color 0.3s ease;
+}
+
+.link:hover {
+  color: #dcc58f;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 17px;
+  color: #c5cec7;
+}
+
+.contactItem svg {
+  color: #c5a253;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.contactItem p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 55px;
+  padding-top: 22px;
+  text-align: center;
+}
+
+.bottom p {
+  color: #aebbb1;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 55px 0 22px;
+  }
+
+  .bottom {
+    margin-top: 35px;
+  }
+}
+
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.socialIcon {
+  color: #dcc58f !important;
+  border: 1px solid rgba(220, 197, 143, 0.35) !important;
+  transition: all 0.3s ease !important;
+}
+
+.socialIcon:hover {
+  background-color: #c5a253 !important;
+  color: #102c1f !important;
+  transform: translateY(-3px);
+}
+
+.contactItem a {
+  color: #c5cec7;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contactItem a:hover {
+  color: #dcc58f;
+}
+
