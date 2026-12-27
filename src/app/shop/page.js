@@ -9,13 +9,13 @@ export const metadata = {
     'Explore beautiful bouquets, flower boxes, fresh flowers and thoughtful floral gifts at Ever Green Fresh Flowers.',
 };
 
-export default function ShopPage() {
+export default function ShopPage({ searchParams }) {
   return (
     <main>
       <ShopHero />
 
-      <Suspense fallback={null}>
-        <ShopContent />
+      <Suspense fallback={<p>Loading beautiful flowers...</p>}>
+        <ShopContent searchParams={searchParams} />
       </Suspense>
     </main>
   );

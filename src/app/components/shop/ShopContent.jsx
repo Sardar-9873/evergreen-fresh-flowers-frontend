@@ -1,24 +1,12 @@
-'use client';
+import { cacheLife } from 'next/cache';
 
-import { useRouter, useSearchParams } from 'next/navigation';
-import ShopCategoryFilter from './ShopCategoryFilter';
-import ProductGrid from './ProductGrid';
+import ShopContentClient from './ShopContentClient';
 
-import products from '../../data/products';
+const API_URL =
+    process.env.NEXT_PUBLIC_API_URL ||
+    'http://localhost:5000/api';
 
 const validCategories = [
-  'bouquets',
-  'flower-boxes',
-  'room-decors',
-  'flower-baskets',
-  'floral-wristbands',
-  'car-decors',
-  'flower-garlands',
-  'fresh-flowers',
-];
-
-function mixProductsByCategory(products) {
-  const categories = [
     'bouquets',
     'flower-boxes',
     'room-decors',
@@ -27,70 +15,62 @@ function mixProductsByCategory(products) {
     'car-decors',
     'flower-garlands',
     'fresh-flowers',
-  ];
+    'wedding-florals',
+];
 
-  const groupedProducts = categories.map((category) =>
-    products.filter((product) => product.categoryValue === category)
-  );
+// Fetch and cache products
+async function getProducts(page, category) {
+    'use cache';
 
-  const mixedProducts = [];
-  const maxLength = Math.max(
-    ...groupedProducts.map((group) => group.length)
-  );
+    cacheLife('thirtyMinutes');
 
-  for (let i = 0; i < maxLength; i++) {
-    groupedProducts.forEach((group) => {
-      if (group[i]) {
-        mixedProducts.push(group[i]);
-      }
+    const params = new URLSearchParams({
+        page: String(page),
+        limit: '24',
     });
-  }
 
-  return mixedProducts;
-}
-
-
-export default function ShopContent() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  const categoryFromUrl = searchParams.get('category');
-
-  const activeCategory = validCategories.includes(categoryFromUrl)
-    ? categoryFromUrl
-    : 'all';
-
-  const handleCategoryChange = (category) => {
-    const params = new URLSearchParams(searchParams.toString());
-
-    if (category === 'all') {
-      params.delete('category');
-    } else {
-      params.set('category', category);
+    if (category !== 'all') {
+        params.set('category', category);
     }
 
-    const query = params.toString();
+    const response = await fetch(
+        `${API_URL}/products?${params.toString()}`
+    );
 
-    router.replace(query ? `/shop?${query}` : '/shop', {
-      scroll: false,
-    });
-  };
+    if (!response.ok) {
+        throw new Error('Failed to fetch products.');
+    }
 
-  const filteredProducts =
-    activeCategory === 'all'
-      ? mixProductsByCategory(products)
-      : products.filter(
-        (product) => product.categoryValue === activeCategory
-      );
+    return response.json();
+}
 
-  return (
-    <>
-      <ShopCategoryFilter
-        activeCategory={activeCategory}
-        onCategoryChange={handleCategoryChange}
-      />
+export default async function ShopContent({ searchParams }) {
+    const resolvedParams = await searchParams;
 
-      <ProductGrid products={filteredProducts} />
-    </>
-  );
+    const categoryFromUrl =
+        typeof resolvedParams.category === 'string'
+            ? resolvedParams.category
+            : '';
+
+    const activeCategory = validCategories.includes(categoryFromUrl)
+        ? categoryFromUrl
+        : 'all';
+
+    const pageNumber = Number(resolvedParams.page);
+
+    const currentPage =
+        Number.isInteger(pageNumber) && pageNumber > 0
+            ? pageNumber
+            : 1;
+
+    const data = await getProducts(currentPage, activeCategory);
+
+    return (
+        <ShopContentClient
+            products={data.products}
+            pagination={data.pagination}
+            activeCategory={activeCategory}
+            currentPage={currentPage}
+        />
+    );
 }

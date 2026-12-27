@@ -1,0 +1,36 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  color: #25392c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.showPassword {
+  align-self: flex-end;
+  margin-top: -3px;
+  color: #68746b;
+  font-size: 11px;
+  text-transform: none;
+}
+
+.submitButton {
+  min-height: 49px;
+  margin-top: 7px;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.submitButton:hover {
+  background-color: #102c1f;
+}

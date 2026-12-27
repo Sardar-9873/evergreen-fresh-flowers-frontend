@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useDispatch } from 'react-redux';
 
 import {
   Box,
@@ -13,6 +15,8 @@ import {
   Breadcrumbs,
   Stack,
   Divider,
+  Snackbar,
+  Alert,
 } from '@mui/material';
 
 import {
@@ -22,10 +26,16 @@ import {
   ArrowForward,
 } from '@mui/icons-material';
 
+import { addToCart } from '../../redux/slices/cartSlice';
+
 import styles from './ProductDetails.module.css';
 
 export default function ProductDetails({ product }) {
+  const dispatch = useDispatch();
+  const router = useRouter();
+
   const [quantity, setQuantity] = useState(1);
+  const [notification, setNotification] = useState(false);
 
   const increaseQuantity = () => {
     setQuantity((previous) => previous + 1);
@@ -33,6 +43,29 @@ export default function ProductDetails({ product }) {
 
   const decreaseQuantity = () => {
     setQuantity((previous) => Math.max(1, previous - 1));
+  };
+
+  const handleAddToCart = () => {
+    dispatch(
+      addToCart({
+        product,
+        quantity,
+      })
+    );
+
+    setNotification(true);
+  };
+
+  const handleOrderNow = () => {
+    sessionStorage.setItem(
+      'evergreen-buy-now',
+      JSON.stringify({
+        slug: product.slug,
+        quantity,
+      })
+    );
+
+    router.push('/checkout?mode=buy-now');
   };
 
   const formattedPrice =
@@ -117,6 +150,8 @@ export default function ProductDetails({ product }) {
                 startIcon={<ShoppingCartOutlined />}
                 className={styles.cartButton}
                 fullWidth
+                onClick={handleAddToCart}
+                disabled={product.price == null}
               >
                 Add to Cart
               </Button>
@@ -126,6 +161,8 @@ export default function ProductDetails({ product }) {
                 endIcon={<ArrowForward />}
                 className={styles.orderButton}
                 fullWidth
+                onClick={handleOrderNow}
+                disabled={product.price == null}
               >
                 Order Now
               </Button>
@@ -137,6 +174,29 @@ export default function ProductDetails({ product }) {
           </Box>
         </Box>
       </Container>
+
+      {/* Cart Notification */}
+      <Snackbar
+        open={notification}
+        autoHideDuration={3000}
+        onClose={() => setNotification(false)}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right',
+        }}
+      >
+        <Alert
+          severity="success"
+          variant="filled"
+          onClose={() => setNotification(false)}
+          sx={{
+            backgroundColor: '#173D2B',
+            color: '#FFFFFF',
+          }}
+        >
+          {quantity} × {product.name} added to cart!
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }

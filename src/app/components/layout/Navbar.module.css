@@ -125,6 +125,42 @@
   color: #173d2b;
 }
 
+
+/* Desktop Authentication Buttons */
+
+/* Login */
+.appBar :global(.MuiButton-textPrimary) {
+  color: #F8F6F0 !important;
+}
+
+.appBar :global(.MuiButton-textPrimary:hover) {
+  color: #DCC58F !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Register */
+.appBar :global(.MuiButton-containedSecondary) {
+  background-color: #C5A253 !important;
+  color: #17251B !important;
+}
+
+.appBar :global(.MuiButton-containedSecondary:hover) {
+  background-color: #DCC58F !important;
+}
+
+/* Logout */
+.appBar :global(.MuiButton-outlinedPrimary) {
+  color: #F8F6F0 !important;
+  border-color: #DCC58F !important;
+}
+
+.appBar :global(.MuiButton-outlinedPrimary:hover) {
+  color: #DCC58F !important;
+  border-color: #DCC58F !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+
 @media (max-width: 900px) {
   .desktopNav {
     gap: 18px;

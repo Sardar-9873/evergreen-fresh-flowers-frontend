@@ -14,6 +14,7 @@ const categories = [
   { label: 'Car Décor', value: 'car-decors' },
   { label: 'Flower Garlands', value: 'flower-garlands' },
   { label: 'Fresh Flowers', value: 'fresh-flowers' },
+  { label: 'Wedding Florals', value: 'wedding-florals' },
 ];
 
 export default function ShopCategoryFilter({
@@ -28,9 +29,8 @@ export default function ShopCategoryFilter({
             <Button
               key={category.value}
               onClick={() => onCategoryChange(category.value)}
-              className={`${styles.filterButton} ${
-                activeCategory === category.value ? styles.active : ''
-              }`}
+              className={`${styles.filterButton} ${activeCategory === category.value ? styles.active : ''
+                }`}
             >
               {category.label}
             </Button>

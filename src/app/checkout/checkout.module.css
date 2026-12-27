@@ -1,0 +1,258 @@
+.page {
+    min-height: 70vh;
+    padding: 55px 0 85px;
+    background: #F8F6F0;
+}
+
+.header {
+    margin-bottom: 35px;
+}
+
+.title {
+    font-family: Georgia, serif !important;
+    font-size: 38px !important;
+    color: #173D2B;
+    margin-bottom: 8px !important;
+}
+
+.subtitle {
+    color: #68746B;
+    font-size: 14px !important;
+}
+
+.checkoutLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 370px;
+    gap: 30px;
+    align-items: start;
+}
+
+.formSection {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.formCard,
+.summaryCard,
+.successCard,
+.emptyCard {
+    padding: 26px;
+    border: 1px solid #E8E2D5;
+    border-radius: 10px !important;
+    background: #FFFFFF;
+}
+
+.sectionTitle {
+    font-family: Georgia, serif !important;
+    font-size: 21px !important;
+    color: #173D2B;
+    font-weight: 500 !important;
+    margin-bottom: 23px !important;
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.fieldGrid > :first-child {
+    grid-column: 1 / -1;
+}
+
+.paymentOptions {
+    gap: 8px;
+}
+
+.paymentOptions .MuiFormControlLabel-root {
+    margin: 0;
+}
+
+.paymentOptions .MuiFormControlLabel-label {
+    color: #25392C;
+    font-size: 14px;
+}
+
+.submitButton {
+    min-height: 50px;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px;
+}
+
+.summarySection {
+    position: sticky;
+    top: 115px;
+}
+
+.summaryCard {
+    padding: 25px 22px;
+}
+
+.divider {
+    margin: 17px 0 !important;
+    border-color: #E8E2D5 !important;
+}
+
+.summaryItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.itemInfo {
+    min-width: 0;
+}
+
+.itemName {
+    color: #173D2B;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+}
+
+.itemQuantity {
+    color: #68746B;
+    font-size: 11px !important;
+    margin-top: 5px !important;
+}
+
+.itemPrice {
+    color: #173D2B;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+}
+
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.totalRow p {
+    color: #68746B;
+    font-size: 13px;
+}
+
+.deliveryText {
+    text-align: right;
+    font-size: 11px !important;
+}
+
+.summaryNote {
+    color: #68746B;
+    font-size: 11px !important;
+    line-height: 1.7 !important;
+}
+
+.loading {
+    min-height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.successCard,
+.emptyCard {
+    margin-top: 65px;
+    padding: 45px 30px;
+    text-align: center;
+}
+
+.successIcon {
+    color: #3D7953;
+    font-size: 65px !important;
+    margin-bottom: 18px;
+}
+
+.successTitle,
+.emptyTitle {
+    font-family: Georgia, serif !important;
+    font-size: 29px !important;
+    color: #173D2B;
+    margin-bottom: 12px !important;
+}
+
+.successDescription {
+    color: #68746B;
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+}
+
+.confirmationDetails {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+    text-align: left;
+}
+
+.confirmationDetails p {
+    color: #68746B;
+    font-size: 13px;
+}
+
+.successCard .submitButton {
+    margin-top: 25px;
+}
+
+.emptyIcon {
+    font-size: 55px !important;
+    color: #A8873D;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 900px) {
+    .checkoutLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .summarySection {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 35px 0 60px;
+    }
+
+    .title {
+        font-size: 31px !important;
+    }
+
+    .formCard,
+    .summaryCard {
+        padding: 20px 16px;
+    }
+
+    .fieldGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .fieldGrid > :first-child {
+        grid-column: auto;
+    }
+
+    .successCard,
+    .emptyCard {
+        margin-top: 30px;
+        padding: 35px 20px;
+    }
+
+    .successTitle,
+    .emptyTitle {
+        font-size: 25px !important;
+    }
+
+    .confirmationDetails {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
